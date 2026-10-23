@@ -11,6 +11,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Nabila Eka Syntia Dewi | Portfolio",
   description: "Information Systems Graduate, Full-Stack Web Developer",
+  verification: {
+    google: "zcm25Du69L9hvct7y70I--jqfk0DIF3yq1NNiVGDVE4"
+  }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

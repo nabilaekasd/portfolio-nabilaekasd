@@ -101,6 +101,11 @@ export default function Portfolio() {
     { name: "Contact", href: "#contact" },
   ];
 
+  const [year, setYear] = useState(2026);
+    useEffect(() => {
+      setYear(new Date().getFullYear());
+    }, []);
+
   return (
     <div className="min-h-screen selection:bg-blue-300/30 selection:text-blue-600 dark:selection:text-blue-400 relative overflow-hidden">
       
@@ -615,7 +620,7 @@ export default function Portfolio() {
           </a>
         </div>
         <p suppressHydrationWarning className="text-sm font-medium text-gray-500 dark:text-gray-400 tracking-wide">
-          © {new Date().getFullYear()} nabilaekasd. All Rights Reserved.
+          © {year} nabilaekasd. All Rights Reserved.
         </p>
       </footer>
     </div>

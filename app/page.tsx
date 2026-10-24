@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
 import { TypeAnimation } from "react-type-animation";
 import { Menu, X, Moon, Sun, Mail, ExternalLink, Download, ArrowDown } from "lucide-react";
@@ -10,6 +10,8 @@ import { motion, Variants } from "framer-motion";
 import ImageSlider from "../components/ImageSlider";
 import dynamic from "next/dynamic";
 import { supabase } from "../lib/supabase";
+import emailjs from '@emailjs/browser';
+
 
 const GithubIcon = ({ size = 24 }: { size?: number }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -38,6 +40,32 @@ export default function Portfolio() {
   const [activeSection, setActiveSection] = useState("");
   const Background3D = dynamic(() => import("../components/Background3D"), { ssr: false });
   
+// --- STATE EMAILJS ---
+  const form = useRef<HTMLFormElement>(null);
+  const [isEmailSending, setIsEmailSending] = useState(false);
+
+  const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!form.current) return;
+    
+    setIsEmailSending(true);
+
+    emailjs.sendForm(
+      process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+      process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+      form.current,
+      process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+    )
+    .then(() => {
+        alert("Pesan berhasil dikirim! Saya akan segera membalasnya.");
+        form.current?.reset();
+        setIsEmailSending(false);
+    }, (error) => {
+        alert("Gagal mengirim pesan: " + error.text);
+        setIsEmailSending(false);
+    });
+  };
+
   // --- STATE SUPABASE GUESTBOOK ---
   const [comments, setComments] = useState<any[]>([]);
   const [guestName, setGuestName] = useState("");
@@ -488,25 +516,26 @@ export default function Portfolio() {
                   <Mail className="text-blue-600 dark:text-cyan-400" size={22} />
                   Send a Direct Message
                 </h3>
-                <form onSubmit={(e) => { e.preventDefault(); alert("Pesan email berhasil dikirim!"); }} className="space-y-4">
+                <form ref={form} onSubmit={sendEmail} className="space-y-4">
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400">Your name</label>
-                    <input type="text" required placeholder="Name" className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-black/40 border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-blue-500 text-sm" />
+                    <input type="text" name="user_name" required placeholder="Name" className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-black/40 border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-blue-500 text-sm" />
                   </div>
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400">Email</label>
-                    <input type="email" required placeholder="you@example.com" className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-black/40 border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-blue-500 text-sm" />
+                    <input type="email" name="user_email" required placeholder="you@example.com" className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-black/40 border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-blue-500 text-sm" />
                   </div>
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400">Subject</label>
-                    <input type="text" required placeholder="Opportunity / collaboration" className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-black/40 border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-blue-500 text-sm" />
+                    <input type="text" name="subject" required placeholder="Opportunity / collaboration" className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-black/40 border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-blue-500 text-sm" />
                   </div>
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400">Message</label>
-                    <textarea rows={4} required placeholder="Tell me about the opportunity..." className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-black/40 border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-blue-500 text-sm resize-none" />
+                    <textarea name="message" rows={4} required placeholder="Tell me about the opportunity..." className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-black/40 border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-blue-500 text-sm resize-none" />
                   </div>
-                  <motion.button type="submit" whileHover={{ scale: 1.01, y: -2 }} whileTap={{ scale: 0.98 }} className="w-full py-3.5 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-xl font-bold text-sm shadow-lg hover:shadow-cyan-500/30 flex items-center justify-center gap-2 cursor-pointer mt-2">
-                    Send message <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                  <motion.button type="submit" disabled={isEmailSending} whileHover={{ scale: 1.01, y: -2 }} whileTap={{ scale: 0.98 }} className="w-full py-3.5 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-xl font-bold text-sm shadow-lg hover:shadow-cyan-500/30 flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-70">
+                    {isEmailSending ? "Sending..." : "Send Message"} 
+                    {!isEmailSending && <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>}
                   </motion.button>
                 </form>
               </div>

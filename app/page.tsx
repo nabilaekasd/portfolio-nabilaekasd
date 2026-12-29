@@ -421,7 +421,7 @@ export default function Portfolio() {
                 <div className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 space-y-2.5 leading-relaxed">
                   <p><span className="font-semibold text-gray-900 dark:text-white">Problem:</span> Manual brain MRI review is time-consuming, and raw AI segmentation models (MedNeXt) lack an accessible, role-based interface for clinicians.</p>
                   <p><span className="font-semibold text-gray-900 dark:text-white">Solution:</span> Built a three-tier clinical web platform using RAD methodology, integrating a peer-developed MedNeXt model with interactive 3D WebGL visualization.</p>
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Passed 26/26 black-box tests, achieved a 75.0 SUS score (&apos;Good&apos;), exhibited at AISINDO, and co-authored an accepted TAIIS 2026 paper (Jan 2027).</p>
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Turned a complex AI model into an accessible, browser-based clinical tool—validated with 26/26 passing black-box tests and a 75.0 SUS score (&apos;Good&apos;) for usability. Also accepted as a TAIIS 2026 paper (Jan 2027).</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {["Flutter Web", "FastAPI", "MedNeXt", "Docker", "PostgreSQL"].map(t => (
@@ -452,7 +452,7 @@ export default function Portfolio() {
                 <div className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 space-y-2.5 leading-relaxed">
                   <p><span className="font-semibold text-gray-900 dark:text-white">Problem:</span> Fragmented retail transaction records made historical sales, inventory, and purchasing analysis slow and difficult to consolidate.</p>
                   <p><span className="font-semibold text-gray-900 dark:text-white">Solution:</span> Designed a structured Data Warehouse using Ralph Kimball&apos;s Four-Step Dimensional Design Process with a star schema architecture.</p>
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Produced a unified blueprint of 3 fact tables and 7 dimension tables, published as a peer-reviewed SINTA 5 journal article.</p>
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Unified fragmented retail records into an analysis-ready star schema blueprint (3 fact tables, 7 dimension tables) to streamline sales, inventory, and purchasing reporting—published as a peer-reviewed SINTA 5 journal article.</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {["Data Warehouse", "Star Schema", "Kimball Method"].map(t => (
@@ -483,7 +483,7 @@ export default function Portfolio() {
                 <div className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 space-y-2.5 leading-relaxed">
                   <p><span className="font-semibold text-gray-900 dark:text-white">Problem:</span> Unstructured social media reactions to Donald Trump&apos;s April 2025 32% tariff policy made public sentiment hard to measure objectively.</p>
                   <p><span className="font-semibold text-gray-900 dark:text-white">Solution:</span> Collected 10,154 tweets via tweet-harvest and built an NLP pipeline comparing SVM and BiLSTM classification models.</p>
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Quantified public sentiment distribution with a top model accuracy of 91%.</p>
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Turned 10,154 unstructured tweets into measurable public sentiment insights on the tariff policy, validated with a top model accuracy of 91% (BiLSTM vs. SVM).</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {["Python", "BiLSTM", "SVM", "NLP"].map(t => (
@@ -514,7 +514,7 @@ export default function Portfolio() {
                 <div className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 space-y-2.5 leading-relaxed">
                   <p><span className="font-semibold text-gray-900 dark:text-white">Problem:</span> High order cancellation (28.93%) and refund (12.65%) rates obscured which categories and operational steps drove revenue loss.</p>
                   <p><span className="font-semibold text-gray-900 dark:text-white">Solution:</span> Queried transaction data in BigQuery and built an interactive Power BI dashboard to isolate key cancellation drivers.</p>
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Formulated data-backed recommendations targeting a 15% rise in completed orders and earned a 96/100 final score.</p>
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Surfaced key cancellation and refund drivers to support actionable recommendations targeting a 15% lift in completed orders, earning a 96/100 final score.</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {["Data Analytics", "Power BI", "BigQuery", "Dashboard"].map(t => (

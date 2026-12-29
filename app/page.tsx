@@ -56,7 +56,7 @@ const projectsData: ProjectItem[] = [
   {
     id: "axon-vision",
     title: "Axon Vision: 3D Brain Tumor Detection",
-    category: "Thesis • Full-Stack & AI",
+    category: "Undergraduate Thesis • Full-Stack & AI",
     year: "2026",
     summary: "A role-based clinical web platform for 3D brain tumor segmentation and visualization powered by the MedNeXt AI architecture.",
     images: ["/3d-brain.png", "/2d-brain.png"],

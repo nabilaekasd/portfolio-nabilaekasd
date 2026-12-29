@@ -440,32 +440,112 @@ const openProjectModal = (project: ProjectItem) => {
           </div>
         </motion.section>
 
-        {/* EXPERIENCE SECTION */}
+                {/* EXPERIENCE SECTION */}
         <section id="experience" className="py-20 scroll-mt-16">
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="text-3xl font-bold mb-12 flex items-center gap-4">
             <span className="w-8 h-1 bg-blue-600 rounded-full"></span>
             Experience & Activities
           </motion.h2>
-          <div className="space-y-6">
+
+          <div className="relative space-y-6 md:pl-8 md:before:content-[''] md:before:absolute md:before:left-2.5 md:before:top-4 md:before:bottom-4 md:before:w-[2px] md:before:bg-gradient-to-b md:before:from-blue-600 md:before:via-cyan-500/50 md:before:to-transparent">
             {[
-              { title: "Web Developer Intern", org: "KNEKS (Komite Nasional Ekonomi dan Keuangan Syariah)", date: "March 2026 - July 2026", desc: "Maintained the KNEKS institutional web portal and internal CMS using React.js, Node.js, and PostgreSQL. Executed 45+ functional and UI/UX updates across navigation, headers, e-Pustaka filters, news formatting, and photo upload flows, while compiling before-after technical documentation for smooth handover." },
-              { title: "IoT Workshop Facilitator", org: "Community Service - SMA Negeri 14 Kota Bekasi", date: "June 2025", desc: "Conducted a community service program delivering interactive teaching materials and hands-on IoT simulation sessions using Wokwi to build smart home security alarm systems for high school students." },
-              { title: "Student Relations Staff", org: "Code Unity (Coding Class & Coding Festival)", date: "Dec 2023 - Feb 2024", desc: "Successfully engaged 200+ students to participate in coding events. Managed broadcast messages, acted as the main contact person, and built automated assessment tables to streamline the evaluation process." },
-              { title: "Student Relations Staff", org: "Ikatan Mahasiswa Fakultas Ilmu Komputer (IMF)", date: "May 2023 - Feb 2024", desc: "Facilitated communication between 500+ students and faculty members. Coordinated planning and execution for various student activities." }
+              {
+                title: "Web Developer Intern",
+                org: "KNEKS (Komite Nasional Ekonomi dan Keuangan Syariah)",
+                type: "Internship",
+                meta: "Independent Internship",
+                date: "March 2026 - July 2026",
+                bullets: [
+                  "Maintained the KNEKS institutional web portal and internal CMS.",
+                  "Executed 45+ functional and UI/UX updates across navigation, headers, e-Pustaka filters, news formatting, and photo upload flows.",
+                  "Compiled structured before-after technical documentation to support smooth handover."
+                ],
+                tags: ["React.js", "Node.js", "PostgreSQL", "CMS"]
+              },
+              {
+                title: "IoT Workshop Facilitator",
+                org: "Community Service - SMA Negeri 14 Kota Bekasi",
+                type: "Community Service",
+                meta: "Teaching & Mentoring",
+                date: "June 2025",
+                bullets: [
+                  "Facilitated a hands-on IoT simulation workshop for ~20 high school students using Wokwi.",
+                  "Delivered interactive learning materials guiding students to build a smart home security alarm simulation."
+                ],
+                tags: ["Wokwi", "IoT Simulation"]
+              },
+              {
+                title: "Student Relations Staff",
+                org: "Code Unity (Coding Class & Coding Festival)",
+                type: "Organization",
+                meta: "Campus Committee",
+                date: "Dec 2023 - Feb 2024",
+                bullets: [
+                  "Engaged 200+ students to participate in coding classes and festival events.",
+                  "Managed broadcast communications, acted as primary contact person, and built automated assessment tables to streamline evaluation."
+                ],
+                tags: []
+              },
+              {
+                title: "Student Relations Staff",
+                org: "Ikatan Mahasiswa Fakultas Ilmu Komputer (IMF)",
+                type: "Organization",
+                meta: "Campus Organization",
+                date: "May 2023 - Feb 2024",
+                bullets: [
+                  "Facilitated communication between 500+ students and faculty members.",
+                  "Coordinated planning and execution for multiple student activities."
+                ],
+                tags: []
+              }
             ].map((exp, index) => (
-              <motion.div key={index} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="p-8 backdrop-blur-md bg-white/60 dark:bg-gray-900/40 rounded-3xl border border-gray-200/50 dark:border-white/5 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300">
-                <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-2">
+              <motion.div
+                key={index}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.1 }}
+                variants={fadeInUp}
+                className="relative p-7 md:p-8 backdrop-blur-md bg-white/60 dark:bg-gray-900/40 rounded-3xl border border-gray-200/50 dark:border-white/5 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300"
+              >
+                {/* Titik Timeline */}
+                <span className="hidden md:block absolute -left-[29px] top-9 w-3.5 h-3.5 rounded-full bg-blue-600 dark:bg-cyan-400 ring-4 ring-white/80 dark:ring-gray-950" />
+
+                <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-3">
                   <div>
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-100/80 dark:bg-blue-900/30 text-blue-700 dark:text-cyan-300 border border-blue-200/60 dark:border-blue-800/40">
+                        {exp.type}
+                      </span>
+                      <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">
+                        {exp.meta}
+                      </span>
+                    </div>
                     <h3 className="text-xl font-bold text-gray-900 dark:text-white">{exp.title}</h3>
-                    <p className="text-blue-600 dark:text-cyan-400 font-semibold">{exp.org}</p>
+                    <p className="text-blue-600 dark:text-cyan-400 font-semibold text-sm md:text-base">{exp.org}</p>
                   </div>
-                  {exp.date && (
-                    <span className="w-fit text-sm font-medium whitespace-nowrap bg-blue-50/50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 px-4 py-1.5 rounded-full border border-blue-100 dark:border-blue-800/30">
-                      {exp.date}
-                    </span>
-                  )}
+                  <span className="w-fit text-xs md:text-sm font-medium whitespace-nowrap bg-blue-50/60 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 px-4 py-1.5 rounded-full border border-blue-100 dark:border-blue-800/30">
+                    {exp.date}
+                  </span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{exp.desc}</p>
+
+                <ul className="space-y-2 text-sm md:text-base text-gray-600 dark:text-gray-400 leading-relaxed list-disc pl-5">
+                  {exp.bullets.map((bullet, i) => (
+                    <li key={i}>{bullet}</li>
+                  ))}
+                </ul>
+
+                {exp.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mt-5 pt-4 border-t border-gray-200/50 dark:border-white/5">
+                    {exp.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-xs font-semibold bg-white/80 dark:bg-black/40 border border-gray-200 dark:border-gray-700 px-3 py-1 rounded-full text-gray-700 dark:text-gray-300"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </motion.div>
             ))}
           </div>

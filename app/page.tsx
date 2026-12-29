@@ -456,12 +456,13 @@ const openProjectModal = (project: ProjectItem) => {
                 meta: "Independent Internship",
                 date: "March 2026 - July 2026",
                 bullets: [
-                  "Maintained the KNEKS institutional web portal and internal CMS.",
-                  "Executed 45+ functional and UI/UX updates across navigation, headers, e-Pustaka filters, news formatting, and photo upload flows.",
-                  "Compiled structured before-after technical documentation to support smooth handover."
+                  "Delivered 45+ functional and responsive UI/UX updates across the internal CMS and main institutional portal using React.js, Node.js, and PostgreSQL, streamlining editorial publishing and cross-device accessibility.",
+                  "Engineered core CMS editorial upgrades, implementing multi-image upload workflows for news modules and resolving rich-text editor sanitization defects (preserving italic, justification, and paragraph spacing from MS Word pastes).",
+                  "Redesigned CMS workspace navigation by building a full-collapse sidebar, consolidating breadcrumbs into the top bar, and fixing dynamic routing/rendering bugs (such as undefined sub-menu headers) backed by before-and-after technical documentation."
                 ],
                 tags: ["React.js", "Node.js", "PostgreSQL", "CMS"]
               },
+
               {
                 title: "IoT Workshop Facilitator",
                 org: "Community Service - SMA Negeri 14 Kota Bekasi",

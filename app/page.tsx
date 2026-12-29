@@ -33,12 +33,13 @@ const fadeInUp: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
 };
 
+const Background3D = dynamic(() => import("../components/Background3D"), { ssr: false });
+
 export default function Portfolio() {
   const [isOpen, setIsOpen] = useState(false);
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-  const Background3D = dynamic(() => import("../components/Background3D"), { ssr: false });
   
 // --- STATE EMAILJS ---
   const form = useRef<HTMLFormElement>(null);
@@ -244,7 +245,7 @@ export default function Portfolio() {
               <a href="#projects" className="px-8 py-3.5 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 active:scale-95 text-white rounded-xl font-semibold transition-all flex items-center justify-center gap-2 shadow-lg hover:shadow-blue-500/30">
                 View Projects <ArrowDown size={18} />
               </a>
-              <a href="/cv_nabila.pdf" target="_blank" rel="noopener noreferrer" className="px-8 py-3.5 backdrop-blur-sm bg-white/50 dark:bg-black/50 border border-gray-300/50 dark:border-gray-700/50 hover:bg-gray-100 dark:hover:bg-gray-900 active:scale-95 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 hover:shadow-lg shadow-sm">
+              <a href="/CV_Nabila_Dev.pdf" target="_blank" rel="noopener noreferrer" className="px-8 py-3.5 backdrop-blur-sm bg-white/50 dark:bg-black/50 border border-gray-300/50 dark:border-gray-700/50 hover:bg-gray-100 dark:hover:bg-gray-900 active:scale-95 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 hover:shadow-lg shadow-sm">
                 <Download size={18} /> Download CV
               </a>
             </div>
@@ -312,7 +313,7 @@ export default function Portfolio() {
                   Analysis & Tools
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {["System Analysis", "UML / ERD", "Draw.io", "RAD Methodology", "Git / GitHub"].map((tech) => (
+                  {["System Analysis", "BPMN / UML / ERD", "Draw.io", "RAD Methodology", "Black-box Testing", "Swagger UI", "SUS Evaluation", "Git / GitHub"].map((tech) => (
                     <span key={tech} className="px-3.5 py-1.5 bg-white dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-lg text-xs font-semibold text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform cursor-default">{tech}</span>
                   ))}
                 </div>
@@ -329,7 +330,7 @@ export default function Portfolio() {
           </motion.h2>
           <div className="space-y-6">
             {[
-              { title: "Web Developer Intern", org: "KNEKS (Komite Nasional Ekonomi dan Keuangan Syariah)", date: "March 2026 - July 2026", desc: "Maintained and optimized the KNEKS main website and CMS. Responsibilities included redesigning UI/UX, resolving systems bugs, and improving page load performance, and delivering comprehensive before-after update reports to stakeholders." },
+              { title: "Web Developer Intern", org: "KNEKS (Komite Nasional Ekonomi dan Keuangan Syariah)", date: "March 2026 - July 2026", desc: "Maintained the KNEKS institutional web portal and internal CMS using React.js, Node.js, and PostgreSQL. Executed 45+ functional and UI/UX updates across navigation, headers, e-Pustaka filters, news formatting, and photo upload flows, while compiling before-after technical documentation for smooth handover." },
               { title: "IoT Workshop Facilitator", org: "Community Service - SMA Negeri 14 Kota Bekasi", date: "June 2025", desc: "Conducted a community service program delivering interactive teaching materials and hands-on IoT simulation sessions using Wokwi to build smart home security alarm systems for high school students." },
               { title: "Student Relations Staff", org: "Code Unity (Coding Class & Coding Festival)", date: "Dec 2023 - Feb 2024", desc: "Successfully engaged 200+ students to participate in coding events. Managed broadcast messages, acted as the main contact person, and built automated assessment tables to streamline the evaluation process." },
               { title: "Student Relations Staff", org: "Ikatan Mahasiswa Fakultas Ilmu Komputer (IMF)", date: "May 2023 - Feb 2024", desc: "Facilitated communication between 500+ students and faculty members. Coordinated planning and execution for various student activities." }
@@ -391,28 +392,37 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* PROJECTS SECTION */}
+                {/* PROJECTS SECTION */}
         <section id="projects" className="py-20 scroll-mt-16">
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="text-3xl font-bold mb-12 flex items-center gap-4">
             <span className="w-8 h-1 bg-blue-600 rounded-full"></span>
             Featured Projects
           </motion.h2>
-          
+
           <div className="grid md:grid-cols-2 gap-8">
+            {/* Project 1: Axon Vision */}
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="group backdrop-blur-md bg-white/70 dark:bg-gray-900/50 border border-gray-200/50 dark:border-white/5 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-3 transition-all duration-500 flex flex-col">
               <div className="h-64 bg-gray-100 dark:bg-black relative overflow-hidden">
                 <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                 <ImageSlider images={["/3d-brain.png", "/2d-brain.png"]} />
               </div>
               <div className="p-8 flex-1 flex flex-col relative z-20 bg-white/40 dark:bg-transparent">
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">Axon Vision: 3D Brain Tumor Detection</h3>
-                  <a href="https://github.com/nabilaekasd/brain-tumor-detection-app" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors p-2 bg-white dark:bg-gray-800 rounded-full shadow-sm hover:scale-110 active:scale-95"><GithubIcon size={20}/></a>
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
+                    Axon Vision: 3D Brain Tumor Detection
+                  </h3>
+                  <a href="https://github.com/nabilaekasd/brain-tumor-detection-app" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors p-2 bg-white dark:bg-gray-800 rounded-full shadow-sm hover:scale-110 active:scale-95">
+                    <GithubIcon size={20} />
+                  </a>
                 </div>
-                <p className="text-xs font-bold text-blue-600 dark:text-cyan-400 mb-4 tracking-wider uppercase">Sept 2025 - Aug 2026</p>
-                <p className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 leading-relaxed">
-                  Undergraduate Thesis: Developed a full-stack web application for 3D brain tumor segmentation and visualization powered by the MedNeXt AI architecture.
+                <p className="text-xs font-bold text-blue-600 dark:text-cyan-400 mb-4 tracking-wider uppercase">
+                  Sept 2025 - Aug 2026 • Undergraduate Thesis
                 </p>
+                <div className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 space-y-2.5 leading-relaxed">
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Problem:</span> Manual brain MRI review is time-consuming, and raw AI segmentation models (MedNeXt) lack an accessible, role-based interface for clinicians.</p>
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Solution:</span> Built a three-tier clinical web platform using RAD methodology, integrating a peer-developed MedNeXt model with interactive 3D WebGL visualization.</p>
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Passed 26/26 black-box tests, achieved a 75.0 SUS score (&apos;Good&apos;), exhibited at AISINDO, and co-authored an accepted TAIIS 2026 paper (Jan 2027).</p>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {["Flutter Web", "FastAPI", "MedNeXt", "Docker", "PostgreSQL"].map(t => (
                     <span key={t} className="text-xs font-semibold bg-white dark:bg-black/50 border border-gray-200 dark:border-gray-700 px-3 py-1.5 rounded-full text-gray-700 dark:text-gray-300">{t}</span>
@@ -421,20 +431,29 @@ export default function Portfolio() {
               </div>
             </motion.div>
 
+            {/* Project 2: Retail Data Warehouse */}
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="group backdrop-blur-md bg-white/70 dark:bg-gray-900/50 border border-gray-200/50 dark:border-white/5 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-cyan-500/20 hover:-translate-y-3 transition-all duration-500 flex flex-col">
               <div className="h-64 bg-gray-100 dark:bg-black relative overflow-hidden flex items-center justify-center p-4">
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
                 <Image src="/data-warehouse.png" alt="Retail Data Warehouse" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
               <div className="p-8 flex-1 flex flex-col relative z-20 bg-white/40 dark:bg-transparent">
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">Retail Data Warehouse Design</h3>
-                  <a href="https://garuda.kemdiktisaintek.go.id/documents/detail/5966881" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors p-2 bg-white dark:bg-gray-800 rounded-full shadow-sm hover:scale-110 active:scale-95"><ExternalLink size={20}/></a>
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
+                    Retail Data Warehouse Design
+                  </h3>
+                  <a href="https://garuda.kemdiktisaintek.go.id/documents/detail/5966881" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors p-2 bg-white dark:bg-gray-800 rounded-full shadow-sm hover:scale-110 active:scale-95">
+                    <ExternalLink size={20} />
+                  </a>
                 </div>
-                <p className="text-xs font-bold text-blue-600 dark:text-cyan-400 mb-4 tracking-wider uppercase">Published in JNKTI (Sinta 5, Dec 2025)</p>
-                <p className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 leading-relaxed">
-                  Designed a retail Data Warehouse architecture using Ralph Kimball&apos;s Four-Step Dimensional Design Process, resulting in a star schema with 3 fact tables and 7 dimension tables.
+                <p className="text-xs font-bold text-blue-600 dark:text-cyan-400 mb-4 tracking-wider uppercase">
+                  Published in JNKTI (Sinta 5, Dec 2025)
                 </p>
+                <div className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 space-y-2.5 leading-relaxed">
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Problem:</span> Fragmented retail transaction records made historical sales, inventory, and purchasing analysis slow and difficult to consolidate.</p>
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Solution:</span> Designed a structured Data Warehouse using Ralph Kimball&apos;s Four-Step Dimensional Design Process with a star schema architecture.</p>
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Produced a unified blueprint of 3 fact tables and 7 dimension tables, published as a peer-reviewed SINTA 5 journal article.</p>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {["Data Warehouse", "Star Schema", "Kimball Method"].map(t => (
                     <span key={t} className="text-xs font-semibold bg-white dark:bg-black/50 border border-gray-200 dark:border-gray-700 px-3 py-1.5 rounded-full text-gray-700 dark:text-gray-300">{t}</span>
@@ -443,20 +462,29 @@ export default function Portfolio() {
               </div>
             </motion.div>
 
+            {/* Project 3: Sentiment Analysis */}
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="group backdrop-blur-md bg-white/70 dark:bg-gray-900/50 border border-gray-200/50 dark:border-white/5 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-3 transition-all duration-500 flex flex-col">
               <div className="h-64 bg-gray-100 dark:bg-black relative overflow-hidden flex items-center justify-center">
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
                 <Image src="/analisis-sentimen.png" alt="Sentiment Analysis" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
               <div className="p-8 flex-1 flex flex-col relative z-20 bg-white/40 dark:bg-transparent">
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">Sentiment Analysis: Import Tariffs</h3>
-                  <a href="https://github.com/nabilaekasd/sentiment-analysis-import-trump" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors p-2 bg-white dark:bg-gray-800 rounded-full shadow-sm hover:scale-110 active:scale-95"><GithubIcon size={20}/></a>
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
+                    Sentiment Analysis: Import Tariffs
+                  </h3>
+                  <a href="https://github.com/nabilaekasd/sentiment-analysis-import-trump" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors p-2 bg-white dark:bg-gray-800 rounded-full shadow-sm hover:scale-110 active:scale-95">
+                    <GithubIcon size={20} />
+                  </a>
                 </div>
-                <p className="text-xs font-bold text-blue-600 dark:text-cyan-400 mb-4 tracking-wider uppercase">May 2025 - July 2025</p>
-                <p className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 leading-relaxed">
-                  NLP research analyzing 10,154 tweets regarding Donald Trump&apos;s April 2025 32% tariff policy on Indonesia using tweet-harvest. The study compared SVM and BiLSTM, achieving a superior accuracy of 91%.
+                <p className="text-xs font-bold text-blue-600 dark:text-cyan-400 mb-4 tracking-wider uppercase">
+                  May 2025 - July 2025
                 </p>
+                <div className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 space-y-2.5 leading-relaxed">
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Problem:</span> Unstructured social media reactions to Donald Trump&apos;s April 2025 32% tariff policy made public sentiment hard to measure objectively.</p>
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Solution:</span> Collected 10,154 tweets via tweet-harvest and built an NLP pipeline comparing SVM and BiLSTM classification models.</p>
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Quantified public sentiment distribution with a top model accuracy of 91%.</p>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {["Python", "BiLSTM", "SVM", "NLP"].map(t => (
                     <span key={t} className="text-xs font-semibold bg-white dark:bg-black/50 border border-gray-200 dark:border-gray-700 px-3 py-1.5 rounded-full text-gray-700 dark:text-gray-300">{t}</span>
@@ -465,22 +493,31 @@ export default function Portfolio() {
               </div>
             </motion.div>
 
+            {/* Project 4: Daraz E-Commerce Data Analytics */}
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="group backdrop-blur-md bg-white/70 dark:bg-gray-900/50 border border-gray-200/50 dark:border-white/5 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-cyan-500/20 hover:-translate-y-3 transition-all duration-500 flex flex-col">
               <div className="h-64 bg-gray-100 dark:bg-black relative overflow-hidden flex items-center justify-center">
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
                 <Image src="/dashboard.jpeg" alt="Daraz Data Analytics" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
               <div className="p-8 flex-1 flex flex-col relative z-20 bg-white/40 dark:bg-transparent">
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">Data Analytics: Daraz E-Commerce</h3>
-                  <a href="/capstone_project.pdf" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors p-2 bg-white dark:bg-gray-800 rounded-full shadow-sm hover:scale-110 active:scale-95"><ExternalLink size={20}/></a>
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
+                    Data Analytics: Daraz E-Commerce
+                  </h3>
+                  <a href="/capstone_project.pdf" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors p-2 bg-white dark:bg-gray-800 rounded-full shadow-sm hover:scale-110 active:scale-95">
+                    <ExternalLink size={20} />
+                  </a>
                 </div>
-                <p className="text-xs font-bold text-blue-600 dark:text-cyan-400 mb-4 tracking-wider uppercase">Sept 2024 - Dec 2024</p>
-                <p className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 leading-relaxed">
-                  Kampus Merdeka x RevoU MSIB Project. Analyzed high order cancellations (28.93%) and refunds (12.65%). Built an interactive dashboard and recommended strategies to increase completed orders by 15%.
+                <p className="text-xs font-bold text-blue-600 dark:text-cyan-400 mb-4 tracking-wider uppercase">
+                  Sept 2024 - Dec 2024 • MSIB 7 x RevoU
                 </p>
+                <div className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 space-y-2.5 leading-relaxed">
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Problem:</span> High order cancellation (28.93%) and refund (12.65%) rates obscured which categories and operational steps drove revenue loss.</p>
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Solution:</span> Queried transaction data in BigQuery and built an interactive Power BI dashboard to isolate key cancellation drivers.</p>
+                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Formulated data-backed recommendations targeting a 15% rise in completed orders and earned a 96/100 final score.</p>
+                </div>
                 <div className="flex flex-wrap gap-2">
-                  {["Data Analytics", "Power BI", "Dashboard"].map(t => (
+                  {["Data Analytics", "Power BI", "BigQuery", "Dashboard"].map(t => (
                     <span key={t} className="text-xs font-semibold bg-white dark:bg-black/50 border border-gray-200 dark:border-gray-700 px-3 py-1.5 rounded-full text-gray-700 dark:text-gray-300">{t}</span>
                   ))}
                 </div>

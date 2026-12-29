@@ -559,39 +559,93 @@ const openProjectModal = (project: ProjectItem) => {
             Education
           </motion.h2>
           <div className="grid md:grid-cols-2 gap-8">
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="p-8 rounded-3xl backdrop-blur-md bg-gradient-to-br from-white/80 to-blue-50/30 dark:from-gray-900/80 dark:to-black/50 border border-blue-100/50 dark:border-white/5 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 relative overflow-hidden group">
+            {/* Kartu 1: Universitas Esa Unggul */}
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="p-8 rounded-3xl backdrop-blur-md bg-gradient-to-br from-white/80 to-blue-50/30 dark:from-gray-900/80 dark:to-black/50 border border-blue-100/50 dark:border-white/5 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 relative overflow-hidden group flex flex-col">
               <div className="absolute top-0 right-0 w-32 h-32 bg-blue-400/10 rounded-bl-full transition-transform group-hover:scale-110" />
+              
+              <div className="relative z-10 mb-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-100/80 dark:bg-blue-900/30 text-blue-700 dark:text-cyan-300 border border-blue-200/60 dark:border-blue-800/40">
+                  Bachelor&apos;s Degree
+                </span>
+              </div>
+
               <div className="flex flex-col xl:flex-row xl:justify-between xl:items-start gap-2 mb-2 relative z-10">
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white">B.Sc. in Computer Science</h3>
-                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider xl:mt-2">Aug 2022 - Aug 2026</span>
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                  B.Sc. in Information Systems
+                </h3>
+                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider xl:mt-2 whitespace-nowrap">
+                  Aug 2022 - Aug 2026
+                </span>
               </div>
-              <p className="text-blue-600 dark:text-cyan-400 font-semibold mb-6 relative z-10">Universitas Esa Unggul</p>
-              <div className="mb-6 relative z-10">
-                <span className="text-sm font-bold bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 px-4 py-1.5 rounded-full border border-blue-200 dark:border-blue-800">GPA: 3.93/4.00</span>
-              </div>
-              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed relative z-10">
-                Focused on Information Systems and software engineering. Undergraduate thesis centered on the design and development of a 3D medical image segmentation web system for brain tumor detection using MedNeXt AI architecture.
+
+              <p className="text-blue-600 dark:text-cyan-400 font-semibold mb-5 relative z-10">
+                Universitas Esa Unggul • S.Kom
               </p>
+
+              <div className="flex flex-wrap items-center gap-2 mb-6 relative z-10">
+                <span className="text-sm font-bold bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 px-4 py-1.5 rounded-full border border-blue-200 dark:border-blue-800">
+                  GPA: 3.93/4.00 • Cumlaude
+                </span>
+              </div>
+
+              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed relative z-10 flex-1 mb-6">
+                Undergraduate thesis focused on designing and developing a 3D medical image segmentation web system (Axon Vision) for brain tumor detection using MedNeXt AI architecture.
+              </p>
+
+              <div className="flex flex-wrap gap-2 pt-4 border-t border-blue-200/40 dark:border-white/5 relative z-10">
+                {["System Analysis", "Software Engineering", "Data Warehouse", "Published in JNKTI & TAIIS"].map((tag) => (
+                  <span key={tag} className="text-xs font-semibold bg-white/80 dark:bg-black/40 border border-gray-200 dark:border-gray-700 px-3 py-1 rounded-full text-gray-700 dark:text-gray-300">
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </motion.div>
 
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="p-8 rounded-3xl backdrop-blur-md bg-gradient-to-br from-white/80 to-cyan-50/30 dark:from-gray-900/80 dark:to-black/50 border border-cyan-100/50 dark:border-white/5 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 relative overflow-hidden group">
+            {/* Kartu 2: MSIB 7 x RevoU */}
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="p-8 rounded-3xl backdrop-blur-md bg-gradient-to-br from-white/80 to-cyan-50/30 dark:from-gray-900/80 dark:to-black/50 border border-cyan-100/50 dark:border-white/5 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 relative overflow-hidden group flex flex-col">
               <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-400/10 rounded-bl-full transition-transform group-hover:scale-110" />
+              
+              <div className="relative z-10 mb-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-100/80 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 border border-cyan-200/60 dark:border-cyan-800/40">
+                  Independent Study
+                </span>
+              </div>
+
               <div className="flex flex-col xl:flex-row xl:justify-between xl:items-start gap-2 mb-2 relative z-10">
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Data Analytics & GenAI</h3>
-                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider xl:mt-2">Sept 2024 - Dec 2024</span>
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                  Data Analytics & GenAI
+                </h3>
+                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider xl:mt-2 whitespace-nowrap">
+                  Sept 2024 - Dec 2024
+                </span>
               </div>
-              <p className="text-blue-600 dark:text-cyan-400 font-semibold mb-6 relative z-10">Kampus Merdeka (MSIB 7) x RevoU</p>
-              <div className="mb-6 relative z-10">
-                <span className="text-sm font-bold bg-cyan-100 dark:bg-cyan-900/40 text-cyan-800 dark:text-cyan-200 px-4 py-1.5 rounded-full border border-cyan-200 dark:border-cyan-800">Score: 96/100</span>
-              </div>
-              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed relative z-10">
-                Built interactive dashboards using Power BI and conducted data analysis to investigate and uncover key drivers behind high order cancellations (28.93%) and refunds (12.65%) for business strategy improvement.
+
+              <p className="text-blue-600 dark:text-cyan-400 font-semibold mb-5 relative z-10">
+                Kampus Merdeka (MSIB 7) x RevoU
               </p>
+
+              <div className="flex flex-wrap items-center gap-2 mb-6 relative z-10">
+                <span className="text-sm font-bold bg-cyan-100 dark:bg-cyan-900/40 text-cyan-800 dark:text-cyan-200 px-4 py-1.5 rounded-full border border-cyan-200 dark:border-cyan-800">
+                  Final Score: 96/100
+                </span>
+              </div>
+
+              <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed relative z-10 flex-1 mb-6">
+                Completed intensive training in end-to-end data analytics and generative AI, culminating in a capstone dashboard analyzing e-commerce order cancellations (28.93%) and refunds (12.65%).
+              </p>
+
+              <div className="flex flex-wrap gap-2 pt-4 border-t border-cyan-200/40 dark:border-white/5 relative z-10">
+                {["Power BI", "Google BigQuery", "Spreadsheets", "GenAI"].map((tag) => (
+                  <span key={tag} className="text-xs font-semibold bg-white/80 dark:bg-black/40 border border-gray-200 dark:border-gray-700 px-3 py-1 rounded-full text-gray-700 dark:text-gray-300">
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </motion.div>
           </div>
         </section>
 
-                {/* PROJECTS SECTION */}
+        {/* PROJECTS SECTION */}
         <section id="projects" className="py-20 scroll-mt-16">
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="text-3xl font-bold mb-12 flex items-center gap-4">
             <span className="w-8 h-1 bg-blue-600 rounded-full"></span>

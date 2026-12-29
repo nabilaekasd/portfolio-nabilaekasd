@@ -3,10 +3,10 @@
 import { useState, useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
 import { TypeAnimation } from "react-type-animation";
-import { Menu, X, Moon, Sun, Mail, ExternalLink, Download, ArrowDown } from "lucide-react";
+import { Menu, X, Moon, Sun, Mail, ExternalLink, Download, ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Layers } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, Variants } from "framer-motion";
+import { motion, Variants, AnimatePresence } from "framer-motion";
 import ImageSlider from "../components/ImageSlider";
 import dynamic from "next/dynamic";
 import { supabase } from "../lib/supabase";
@@ -35,11 +35,129 @@ const fadeInUp: Variants = {
 
 const Background3D = dynamic(() => import("../components/Background3D"), { ssr: false });
 
+type ProjectItem = {
+  id: string;
+  title: string;
+  category: string;
+  year: string;
+  summary: string;
+  images: string[];
+  tags: string[];
+  githubUrl?: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  overview: string;
+  challenge: string;
+  approach: string[];
+  results: string[];
+};
+
+const projectsData: ProjectItem[] = [
+  {
+    id: "axon-vision",
+    title: "Axon Vision: 3D Brain Tumor Detection",
+    category: "Thesis • Full-Stack & AI",
+    year: "2026",
+    summary: "A role-based clinical web platform for 3D brain tumor segmentation and visualization powered by the MedNeXt AI architecture.",
+    images: ["/3d-brain.png", "/2d-brain.png"],
+    tags: ["Flutter Web", "FastAPI", "MedNeXt", "Docker", "PostgreSQL"],
+    githubUrl: "https://github.com/nabilaekasd/brain-tumor-detection-app",
+    overview: "Undergraduate thesis system designed to turn a peer-developed MedNeXt 3D brain tumor segmentation model into a practical, browser-based clinical tool.",
+    challenge: "Manual MRI review takes time and precision, while raw AI segmentation models lack an accessible, role-based interface for doctors and radiologists.",
+    approach: [
+      "Mapped clinical workflows into As-Is/To-Be BPMN diagrams via RAD methodology.",
+      "Built a three-tier architecture with Flutter Web (WebGL 3D), FastAPI, PostgreSQL, and Docker.",
+      "Integrated role-based access control and minimalist clinical UI for focused inspection."
+    ],
+    results: [
+      "Turned a complex AI model into an accessible browser-based clinical prototype.",
+      "Validated with 26/26 passing black-box tests and a 75.0 SUS score ('Good').",
+      "Co-authored an accepted TAIIS 2026 conference paper (scheduled for Jan 2027)."
+    ]
+  },
+  {
+    id: "data-warehouse",
+    title: "Retail Data Warehouse Design",
+    category: "Published Journal • SINTA 5",
+    year: "2025",
+    summary: "A retail Data Warehouse blueprint built using Ralph Kimball's Four-Step Dimensional Design Process with a star schema architecture.",
+    images: ["/data-warehouse.png"],
+    tags: ["Data Warehouse", "Star Schema", "Kimball Method"],
+    liveUrl: "https://garuda.kemdiktisaintek.go.id/documents/detail/5966881",
+    liveLabel: "Read Journal",
+    overview: "Co-authored research project modeling an analytical data warehouse for Toko 21, published in JNKTI (SINTA 5, Dec 2025).",
+    challenge: "Fragmented retail transaction records made historical sales, inventory, and purchasing analysis slow and difficult to consolidate.",
+    approach: [
+      "Applied Ralph Kimball's Four-Step Dimensional Design Process.",
+      "Defined business processes, grain, dimensions, and facts for retail operations.",
+      "Modeled a unified star schema optimized for business reporting."
+    ],
+    results: [
+      "Unified fragmented retail records into an analysis-ready star schema (3 fact tables, 7 dimension tables).",
+      "Streamlined conceptual reporting for sales, inventory, and purchasing.",
+      "Published as a peer-reviewed SINTA 5 journal article in JNKTI."
+    ]
+  },
+  {
+    id: "sentiment-analysis",
+    title: "Sentiment Analysis: Import Tariffs",
+    category: "NLP • Machine Learning",
+    year: "2025",
+    summary: "Public sentiment research analyzing 10,154 tweets regarding the April 2025 32% import tariff policy using SVM and BiLSTM.",
+    images: ["/analisis-sentimen.png"],
+    tags: ["Python", "BiLSTM", "SVM", "NLP"],
+    githubUrl: "https://github.com/nabilaekasd/sentiment-analysis-import-trump",
+    overview: "An NLP classification study comparing traditional machine learning (SVM) and deep learning (BiLSTM) on Indonesian public discourse.",
+    challenge: "Unstructured social media reactions to the 32% tariff policy made public sentiment hard to measure objectively.",
+    approach: [
+      "Collected 10,154 tweets using tweet-harvest.",
+      "Performed text preprocessing and sentiment labeling pipelines in Python.",
+      "Trained and evaluated both SVM and BiLSTM classification models."
+    ],
+    results: [
+      "Turned 10,154 unstructured tweets into measurable public sentiment insights.",
+      "Achieved a top model accuracy of 91% in comparative evaluation."
+    ]
+  },
+  {
+    id: "daraz-analytics",
+    title: "Data Analytics: Daraz E-Commerce",
+    category: "Data Analytics • MSIB 7",
+    year: "2024",
+    summary: "An interactive Power BI dashboard uncovering key drivers behind high order cancellations and refunds in e-commerce operations.",
+    images: ["/dashboard.jpeg"],
+    tags: ["Power BI", "BigQuery", "Data Analytics"],
+    liveUrl: "/capstone_project.pdf",
+    liveLabel: "View Report",
+    overview: "Capstone project for Kampus Merdeka MSIB Batch 7 x RevoU Tech Academy (Data Analytics & GenAI).",
+    challenge: "High order cancellation (28.93%) and refund (12.65%) rates obscured which categories and operational steps drove revenue loss.",
+    approach: [
+      "Queried and cleaned transaction records using Google BigQuery and Spreadsheets.",
+      "Designed an interactive Power BI dashboard with clear visual hierarchy.",
+      "Identified root-cause patterns across categories, timelines, and order statuses."
+    ],
+    results: [
+      "Surfaced key cancellation and refund drivers for operational decision-making.",
+      "Formulated data-backed recommendations targeting a 15% lift in completed orders.",
+      "Completed the program with a 96/100 final score."
+    ]
+  }
+];
+
+
 export default function Portfolio() {
   const [isOpen, setIsOpen] = useState(false);
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [activeImgIndex, setActiveImgIndex] = useState(0);
+
+const openProjectModal = (project: ProjectItem) => {
+  setSelectedProject(project);
+  setActiveImgIndex(0);
+};
+
   
 // --- STATE EMAILJS ---
   const form = useRef<HTMLFormElement>(null);
@@ -400,131 +518,221 @@ export default function Portfolio() {
           </motion.h2>
 
           <div className="grid md:grid-cols-2 gap-8">
-            {/* Project 1: Axon Vision */}
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="group backdrop-blur-md bg-white/70 dark:bg-gray-900/50 border border-gray-200/50 dark:border-white/5 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-3 transition-all duration-500 flex flex-col">
-              <div className="h-64 bg-gray-100 dark:bg-black relative overflow-hidden">
-                <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                <ImageSlider images={["/3d-brain.png", "/2d-brain.png"]} />
-              </div>
-              <div className="p-8 flex-1 flex flex-col relative z-20 bg-white/40 dark:bg-transparent">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
-                    Axon Vision: 3D Brain Tumor Detection
-                  </h3>
-                  <a href="https://github.com/nabilaekasd/brain-tumor-detection-app" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors p-2 bg-white dark:bg-gray-800 rounded-full shadow-sm hover:scale-110 active:scale-95">
-                    <GithubIcon size={20} />
-                  </a>
+            {projectsData.map((project) => (
+              <motion.div
+                key={project.id}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.1 }}
+                variants={fadeInUp}
+                onClick={() => openProjectModal(project)}
+                className="group cursor-pointer backdrop-blur-md bg-white/70 dark:bg-gray-900/50 border border-gray-200/50 dark:border-white/10 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-blue-500/15 hover:-translate-y-2 transition-all duration-300 flex flex-col p-5"
+              >
+                {/* Thumbnail */}
+                <div className="h-56 bg-gray-100 dark:bg-black/60 rounded-2xl relative overflow-hidden mb-5">
+                  <Image src={project.images[0]} alt={project.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <span className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold bg-black/60 text-white backdrop-blur-sm">
+                    {project.year}
+                  </span>
+                  {project.images.length > 1 && (
+                    <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/60 text-white backdrop-blur-sm flex items-center gap-1">
+                      <Layers size={12} /> {project.images.length} Images
+                    </span>
+                  )}
                 </div>
-                <p className="text-xs font-bold text-blue-600 dark:text-cyan-400 mb-4 tracking-wider uppercase">
-                  Sept 2025 - Aug 2026 • Undergraduate Thesis
-                </p>
-                <div className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 space-y-2.5 leading-relaxed">
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Problem:</span> Manual brain MRI review is time-consuming, and raw AI segmentation models (MedNeXt) lack an accessible, role-based interface for clinicians.</p>
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Solution:</span> Built a three-tier clinical web platform using RAD methodology, integrating a peer-developed MedNeXt model with interactive 3D WebGL visualization.</p>
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Turned a complex AI model into an accessible, browser-based clinical tool—validated with 26/26 passing black-box tests and a 75.0 SUS score (&apos;Good&apos;) for usability. Also accepted as a TAIIS 2026 paper (Jan 2027).</p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {["Flutter Web", "FastAPI", "MedNeXt", "Docker", "PostgreSQL"].map(t => (
-                    <span key={t} className="text-xs font-semibold bg-white dark:bg-black/50 border border-gray-200 dark:border-gray-700 px-3 py-1.5 rounded-full text-gray-700 dark:text-gray-300">{t}</span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
 
-            {/* Project 2: Retail Data Warehouse */}
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="group backdrop-blur-md bg-white/70 dark:bg-gray-900/50 border border-gray-200/50 dark:border-white/5 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-cyan-500/20 hover:-translate-y-3 transition-all duration-500 flex flex-col">
-              <div className="h-64 bg-gray-100 dark:bg-black relative overflow-hidden flex items-center justify-center p-4">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
-                <Image src="/data-warehouse.png" alt="Retail Data Warehouse" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div className="p-8 flex-1 flex flex-col relative z-20 bg-white/40 dark:bg-transparent">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
-                    Retail Data Warehouse Design
-                  </h3>
-                  <a href="https://garuda.kemdiktisaintek.go.id/documents/detail/5966881" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors p-2 bg-white dark:bg-gray-800 rounded-full shadow-sm hover:scale-110 active:scale-95">
-                    <ExternalLink size={20} />
-                  </a>
+                {/* Category & Arrow */}
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-[11px] font-bold tracking-wider uppercase text-blue-600 dark:text-cyan-400">
+                    {project.category}
+                  </span>
+                  <span className="w-8 h-8 rounded-full border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition-colors">
+                    <ArrowUpRight size={15} />
+                  </span>
                 </div>
-                <p className="text-xs font-bold text-blue-600 dark:text-cyan-400 mb-4 tracking-wider uppercase">
-                  Published in JNKTI (Sinta 5, Dec 2025)
-                </p>
-                <div className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 space-y-2.5 leading-relaxed">
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Problem:</span> Fragmented retail transaction records made historical sales, inventory, and purchasing analysis slow and difficult to consolidate.</p>
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Solution:</span> Designed a structured Data Warehouse using Ralph Kimball&apos;s Four-Step Dimensional Design Process with a star schema architecture.</p>
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Unified fragmented retail records into an analysis-ready star schema blueprint (3 fact tables, 7 dimension tables) to streamline sales, inventory, and purchasing reporting—published as a peer-reviewed SINTA 5 journal article.</p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {["Data Warehouse", "Star Schema", "Kimball Method"].map(t => (
-                    <span key={t} className="text-xs font-semibold bg-white dark:bg-black/50 border border-gray-200 dark:border-gray-700 px-3 py-1.5 rounded-full text-gray-700 dark:text-gray-300">{t}</span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
 
-            {/* Project 3: Sentiment Analysis */}
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="group backdrop-blur-md bg-white/70 dark:bg-gray-900/50 border border-gray-200/50 dark:border-white/5 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-3 transition-all duration-500 flex flex-col">
-              <div className="h-64 bg-gray-100 dark:bg-black relative overflow-hidden flex items-center justify-center">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
-                <Image src="/analisis-sentimen.png" alt="Sentiment Analysis" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div className="p-8 flex-1 flex flex-col relative z-20 bg-white/40 dark:bg-transparent">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
-                    Sentiment Analysis: Import Tariffs
-                  </h3>
-                  <a href="https://github.com/nabilaekasd/sentiment-analysis-import-trump" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors p-2 bg-white dark:bg-gray-800 rounded-full shadow-sm hover:scale-110 active:scale-95">
-                    <GithubIcon size={20} />
-                  </a>
-                </div>
-                <p className="text-xs font-bold text-blue-600 dark:text-cyan-400 mb-4 tracking-wider uppercase">
-                  May 2025 - July 2025
+                {/* Title & Short Desc */}
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
+                  {project.title}
+                </h3>
+                <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed flex-1 mb-5">
+                  {project.summary}
                 </p>
-                <div className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 space-y-2.5 leading-relaxed">
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Problem:</span> Unstructured social media reactions to Donald Trump&apos;s April 2025 32% tariff policy made public sentiment hard to measure objectively.</p>
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Solution:</span> Collected 10,154 tweets via tweet-harvest and built an NLP pipeline comparing SVM and BiLSTM classification models.</p>
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Turned 10,154 unstructured tweets into measurable public sentiment insights on the tariff policy, validated with a top model accuracy of 91% (BiLSTM vs. SVM).</p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {["Python", "BiLSTM", "SVM", "NLP"].map(t => (
-                    <span key={t} className="text-xs font-semibold bg-white dark:bg-black/50 border border-gray-200 dark:border-gray-700 px-3 py-1.5 rounded-full text-gray-700 dark:text-gray-300">{t}</span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
 
-            {/* Project 4: Daraz E-Commerce Data Analytics */}
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={fadeInUp} className="group backdrop-blur-md bg-white/70 dark:bg-gray-900/50 border border-gray-200/50 dark:border-white/5 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-cyan-500/20 hover:-translate-y-3 transition-all duration-500 flex flex-col">
-              <div className="h-64 bg-gray-100 dark:bg-black relative overflow-hidden flex items-center justify-center">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
-                <Image src="/dashboard.jpeg" alt="Daraz Data Analytics" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-              </div>
-              <div className="p-8 flex-1 flex flex-col relative z-20 bg-white/40 dark:bg-transparent">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
-                    Data Analytics: Daraz E-Commerce
-                  </h3>
-                  <a href="/capstone_project.pdf" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors p-2 bg-white dark:bg-gray-800 rounded-full shadow-sm hover:scale-110 active:scale-95">
-                    <ExternalLink size={20} />
-                  </a>
-                </div>
-                <p className="text-xs font-bold text-blue-600 dark:text-cyan-400 mb-4 tracking-wider uppercase">
-                  Sept 2024 - Dec 2024 • MSIB 7 x RevoU
-                </p>
-                <div className="text-sm text-gray-600 dark:text-gray-300 flex-1 mb-6 space-y-2.5 leading-relaxed">
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Problem:</span> High order cancellation (28.93%) and refund (12.65%) rates obscured which categories and operational steps drove revenue loss.</p>
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Solution:</span> Queried transaction data in BigQuery and built an interactive Power BI dashboard to isolate key cancellation drivers.</p>
-                  <p><span className="font-semibold text-gray-900 dark:text-white">Impact:</span> Surfaced key cancellation and refund drivers to support actionable recommendations targeting a 15% lift in completed orders, earning a 96/100 final score.</p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {["Data Analytics", "Power BI", "BigQuery", "Dashboard"].map(t => (
-                    <span key={t} className="text-xs font-semibold bg-white dark:bg-black/50 border border-gray-200 dark:border-gray-700 px-3 py-1.5 rounded-full text-gray-700 dark:text-gray-300">{t}</span>
+                {/* Tech Stack */}
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {project.tags.map((t) => (
+                    <span key={t} className="text-[11px] font-semibold bg-white/80 dark:bg-black/40 border border-gray-200 dark:border-gray-700 px-2.5 py-1 rounded-full text-gray-700 dark:text-gray-300">
+                      {t}
+                    </span>
                   ))}
                 </div>
-              </div>
-            </motion.div>
+
+                {/* Action Buttons */}
+                <div className="flex flex-wrap gap-2 pt-3 border-t border-gray-200/60 dark:border-white/5" onClick={(e) => e.stopPropagation()}>
+                  {project.githubUrl && (
+                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/80 text-gray-700 dark:text-gray-200 hover:border-blue-500 transition-colors">
+                      <GithubIcon size={13} /> GitHub
+                    </a>
+                  )}
+                  {project.liveUrl && (
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/80 text-gray-700 dark:text-gray-200 hover:border-blue-500 transition-colors">
+                      <ExternalLink size={13} /> {project.liveLabel || "Live Preview"}
+                    </a>
+                  )}
+                </div>
+              </motion.div>
+            ))}
           </div>
         </section>
+
+        {/* CASE STUDY MODAL */}
+        <AnimatePresence>
+          {selectedProject && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedProject(null)}
+              className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                transition={{ duration: 0.25 }}
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-gray-950 border border-gray-200 dark:border-white/10 shadow-2xl p-6 sm:p-8"
+              >
+                {/* Modal Header */}
+                <div className="flex justify-between items-start gap-4 mb-5">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-blue-600 dark:text-cyan-400 mb-1">
+                      Case Study
+                    </p>
+                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                      {selectedProject.title}
+                    </h3>
+                    <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mt-1">
+                      {selectedProject.category} • {selectedProject.year}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => setSelectedProject(null)}
+                    className="p-2 rounded-full border border-gray-200 dark:border-gray-700 text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                    aria-label="Close modal"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+
+                {/* Image Carousel */}
+                <div className="relative h-64 sm:h-80 rounded-2xl overflow-hidden bg-gray-100 dark:bg-black/60 mb-3">
+                  <Image
+                    src={selectedProject.images[activeImgIndex]}
+                    alt={selectedProject.title}
+                    fill
+                    className="object-contain"
+                  />
+                  {selectedProject.images.length > 1 && (
+                    <>
+                      <button
+                        onClick={() => setActiveImgIndex((prev) => (prev === 0 ? selectedProject.images.length - 1 : prev - 1))}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors"
+                      >
+                        <ChevronLeft size={18} />
+                      </button>
+                      <button
+                        onClick={() => setActiveImgIndex((prev) => (prev === selectedProject.images.length - 1 ? 0 : prev + 1))}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors"
+                      >
+                        <ChevronRight size={18} />
+                      </button>
+                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-black/60 text-white">
+                        {activeImgIndex + 1} / {selectedProject.images.length}
+                      </span>
+                    </>
+                  )}
+                </div>
+
+                {/* Thumbnails */}
+                {selectedProject.images.length > 1 && (
+                  <div className="flex gap-2 mb-5">
+                    {selectedProject.images.map((img, i) => (
+                      <button
+                        key={img}
+                        onClick={() => setActiveImgIndex(i)}
+                        className={`relative w-20 h-14 rounded-lg overflow-hidden border-2 transition-all ${
+                          i === activeImgIndex ? "border-blue-600 dark:border-cyan-400" : "border-transparent opacity-60 hover:opacity-100"
+                        }`}
+                      >
+                        <Image src={img} alt="thumbnail" fill className="object-cover" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Summary Callout */}
+                <p className="text-sm text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-white/5 border border-gray-200/70 dark:border-white/10 rounded-2xl p-4 mb-4">
+                  {selectedProject.summary}
+                </p>
+
+                {/* Tech Tags */}
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {selectedProject.tags.map((t) => (
+                    <span key={t} className="text-xs font-semibold bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-cyan-300 border border-blue-200/60 dark:border-blue-800/40 px-3 py-1 rounded-full">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                {/* 2x2 Grid: Overview, Challenge, Approach, Results */}
+                <div className="grid sm:grid-cols-2 gap-4 mb-6">
+                  <div className="p-4 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/[0.03]">
+                    <h4 className="text-[11px] font-bold uppercase tracking-widest text-blue-600 dark:text-cyan-400 mb-2">Overview</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{selectedProject.overview}</p>
+                  </div>
+                  <div className="p-4 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/[0.03]">
+                    <h4 className="text-[11px] font-bold uppercase tracking-widest text-blue-600 dark:text-cyan-400 mb-2">Challenge</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{selectedProject.challenge}</p>
+                  </div>
+                  <div className="p-4 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/[0.03]">
+                    <h4 className="text-[11px] font-bold uppercase tracking-widest text-blue-600 dark:text-cyan-400 mb-2">Approach</h4>
+                    <ul className="space-y-1.5 text-sm text-gray-600 dark:text-gray-300 list-disc pl-4">
+                      {selectedProject.approach.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </div>
+                  <div className="p-4 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/[0.03]">
+                    <h4 className="text-[11px] font-bold uppercase tracking-widest text-blue-600 dark:text-cyan-400 mb-2">Results</h4>
+                    <ul className="space-y-1.5 text-sm text-gray-600 dark:text-gray-300 list-disc pl-4">
+                      {selectedProject.results.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Modal Footer Actions */}
+                <div className="flex flex-wrap gap-3">
+                  {selectedProject.githubUrl && (
+                    <a href={selectedProject.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition-colors">
+                      <GithubIcon size={14} /> GitHub
+                    </a>
+                  )}
+                  {selectedProject.liveUrl && (
+                    <a href={selectedProject.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                      <ExternalLink size={14} /> {selectedProject.liveLabel || "Live Preview"}
+                    </a>
+                  )}
+                  <button
+                    onClick={() => setSelectedProject(null)}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                  >
+                    Back to projects
+                  </button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* CONTACT SECTION EMAIL & LIVE GUESTBOOK */}
         <motion.section 

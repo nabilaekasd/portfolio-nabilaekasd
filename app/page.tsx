@@ -353,7 +353,7 @@ const openProjectModal = (project: ProjectItem) => {
                   'Information Systems Graduate', 2000,
                   'Full-Stack Web Developer', 2000,
                   'System Analyst', 2000,
-                  'AI & Data Analyst', 2000,
+                  'Quality Assurance', 2000,
                 ]}
                 wrapper="span" speed={50} repeat={Infinity}
                 className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-cyan-500 font-semibold"
@@ -381,7 +381,7 @@ const openProjectModal = (project: ProjectItem) => {
           <div className="backdrop-blur-md bg-white/40 dark:bg-gray-900/40 border border-white/50 dark:border-white/5 p-8 md:p-12 rounded-3xl shadow-xl shadow-gray-200/20 dark:shadow-none">
             <h2 className="text-3xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400">About Me</h2>
             <p className="text-lg leading-relaxed text-gray-700 dark:text-gray-300 mb-12 text-center max-w-3xl mx-auto">
-              Hello, I&apos;m an Information Systems graduate with practical experience in Web Development, AI Integration, and System Analysis. My focus lies in analyzing complex system requirements, building scalable end-to-end applications, and translating data into actionable business insights.
+              Hello, I'm an Information Systems graduate with practical experience in Web Development, System Analysis, and Quality Assurance. My focus lies in analyzing business and system requirements, building reliable web applications, and ensuring software quality through structured testing and usability evaluation.
             </p>
 
             <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
@@ -389,10 +389,10 @@ const openProjectModal = (project: ProjectItem) => {
               <motion.div whileHover={{ y: -6, scale: 1.01 }} transition={{ type: "spring", stiffness: 300, damping: 20 }} className="p-6 rounded-2xl bg-white/60 dark:bg-black/30 border border-gray-200/50 dark:border-white/5 hover:border-blue-500/50 dark:hover:border-cyan-400/50 shadow-sm hover:shadow-xl hover:shadow-blue-500/10 transition-colors">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-4 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-cyan-400 animate-pulse"></span>
-                  Frontend & Mobile
+                  Frontend & Web
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {["Flutter", "React.js", "Next.js", "HTML/CSS", "Tailwind CSS"].map((tech) => (
+                  {["Flutter Web", "React.js", "Next.js", "TypeScript", "HTML/CSS", "Tailwind CSS"].map((tech) => (
                     <span key={tech} className="px-3.5 py-1.5 bg-white dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-lg text-xs font-semibold text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform cursor-default">{tech}</span>
                   ))}
                 </div>
@@ -415,10 +415,10 @@ const openProjectModal = (project: ProjectItem) => {
               <motion.div whileHover={{ y: -6, scale: 1.01 }} transition={{ type: "spring", stiffness: 300, damping: 20 }} className="p-6 rounded-2xl bg-white/60 dark:bg-black/30 border border-gray-200/50 dark:border-white/5 hover:border-blue-500/50 dark:hover:border-cyan-400/50 shadow-sm hover:shadow-xl hover:shadow-blue-500/10 transition-colors">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-4 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-cyan-400 animate-pulse"></span>
-                  AI & Data Science
+                  System Analysis & QA
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {["Python", "TensorFlow", "PyTorch", "MedNeXt", "NLP / BiLSTM", "Power BI", "Data Warehouse"].map((tech) => (
+                  {["System Analysis", "BPMN/UML/ERD", "RAD Methodology", "Black-box Testing", "Swagger UI", "SUS Evaluation", "Draw.io"].map((tech) => (
                     <span key={tech} className="px-3.5 py-1.5 bg-white dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-lg text-xs font-semibold text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform cursor-default">{tech}</span>
                   ))}
                 </div>
@@ -428,10 +428,10 @@ const openProjectModal = (project: ProjectItem) => {
               <motion.div whileHover={{ y: -6, scale: 1.01 }} transition={{ type: "spring", stiffness: 300, damping: 20 }} className="p-6 rounded-2xl bg-white/60 dark:bg-black/30 border border-gray-200/50 dark:border-white/5 hover:border-blue-500/50 dark:hover:border-cyan-400/50 shadow-sm hover:shadow-xl hover:shadow-blue-500/10 transition-colors">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-4 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-cyan-400 animate-pulse"></span>
-                  Analysis & Tools
+                  AI, Data, & Tools
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {["System Analysis", "BPMN / UML / ERD", "Draw.io", "RAD Methodology", "Black-box Testing", "Swagger UI", "SUS Evaluation", "Git / GitHub"].map((tech) => (
+                  {["Python", "Power BI", "Data Warehouse", "Git/GitHub"].map((tech) => (
                     <span key={tech} className="px-3.5 py-1.5 bg-white dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-lg text-xs font-semibold text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform cursor-default">{tech}</span>
                   ))}
                 </div>
